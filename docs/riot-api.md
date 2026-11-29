@@ -84,3 +84,31 @@ Il portale sembra meno aggiornato: per il client usare lo schema, ma verificare.
 
 - Limiti numerici della chiave (development, personal, production): si vedono nella dashboard dopo il login.
 - Che i campi di risposta di `clash-v1` (es. `position`, `role` dei membri) non siano cambiati.
+
+## Contratto (verificato sul portale, pagina APIs, 2026-11-29)
+
+Il contratto vive nel codice:
+
+- `packages/riot-types/src/*.ts`: i DTO di account-v1, summoner-v4, clash-v1, league-v4, champion-mastery-v4,
+  match-v5, lol-status-v4, spectator-v5, con le descrizioni del portale come JSDoc e i campi opzionali dove lo schema
+  non li dà come obbligatori.
+- `packages/riot-api/src/endpoints.ts`: 25 endpoint con path, routing (`platform`/`regional`), host validi, parametri
+  di path e query, tipo di risposta. Esclusi gli endpoint RSO (token dell'utente) e quelli esports.
+- Entrambi generati da `packages/riot-types/scripts/generate.py` (solo libreria standard di Python):
+  `python3 packages/riot-types/scripts/generate.py openapi-3.0.0.json`.
+
+Ho confrontato i DTO generati con quelli mostrati dal portale: combaciano. Differenze e dettagli da ricordare:
+
+- `SummonerDTO` sul portale non ha più `id` (summonerId): lo schema lo riporta ancora, il generatore lo toglie.
+- `clash-v1 TeamDto.captain` è ancora descritto come "Summoner ID of the team captain", mentre i `players` hanno solo
+  `puuid`. Da verificare con una chiamata reale cosa contiene oggi.
+- `clash-v1 PlayerDto.position`: `UNSELECTED`, `FILL`, `TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM`, `UTILITY`;
+  `role`: `CAPTAIN`, `MEMBER`.
+- `match-v5 .../ids`: `count` da 0 a 100 (default 20); `startTime`/`endTime` in secondi epoch; i timestamp esistono
+  solo dal 16 giugno 2021; `queue` e `type` (`ranked`, `normal`, `tourney`, `tutorial`) si combinano in AND.
+- `InfoDto.gameDuration`: in secondi se c'è `gameEndTimestamp`, altrimenti in millisecondi (partite prima della 11.20).
+- `ParticipantDto`: il portale consiglia `teamPosition` rispetto a `individualPosition`. Contiene anche
+  `riotIdGameName`/`riotIdTagline`; `summonerName` e `summonerId` restano ma sono legacy.
+- `league-v4 entries/by-puuid` restituisce un insieme di `LeagueEntryDTO` (una voce per coda).
+- `champion-mastery-v4 .../top`: `count` di default 3.
+- Codici di errore comuni a tutti: 400, 401, 403, 404, 405, 415, 429, 500, 502, 503, 504.
