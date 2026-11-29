@@ -41,8 +41,46 @@ Lo schema indica per ogni endpoint quale tipo serve (`x-route-enum`: `platform` 
 | `clash/v1/players/by-summoner/{id}` | `clash/v1/players/by-puuid/{puuid}` |
 | mappa platform → regional scritta a mano (`getContinentByRegion`) | da `x-platforms-available` dello schema |
 
-## Da verificare sul Developer Portal
+## Dal Developer Portal (letto il 2026-11-29, pagina docs/lol)
 
-- Limiti della chiave (development e production) e limiti per metodo.
-- Procedura e requisiti per la production key.
+### Lo swagger del portale
+
+Lo swagger citato nel portale è quello della **Game Client API** (Live Client Data API), servita in locale dal client di gioco
+durante una partita: `https://127.0.0.1:2999/swagger/v3/openapi.json`. Non descrive le API web (`*.api.riotgames.com`).
+Per le API web Riot non pubblica uno schema ufficiale: lo schema della community qui sopra resta la fonte per generare i tipi.
+
+### Riot ID
+
+- Dal 20 novembre 2023 il Riot ID (`gameName#tagLine`) è l'identificativo ufficiale; i form "Region + Name" vanno adattati.
+- `summoner/v4/summoners/by-name` è deprecato e sarà rimosso (nello schema attuale non compare più).
+- Raccomandato usare gli endpoint PUUID dove esistono.
+
+### Routing
+
+Il portale elenca anche `PH2` e `TH2` tra le platform e non `ME1`; lo schema ha `me1` e non ha `ph2`/`th2`.
+Il portale sembra meno aggiornato: per il client usare lo schema, ma verificare.
+
+### Data Dragon (per `riot-static`)
+
+- Versioni: `https://ddragon.leagueoflegends.com/api/versions.json` (usare sempre la build più recente di una patch).
+- Versione per regione: `https://ddragon.leagueoflegends.com/realms/{region}.json`.
+- Dati: `https://ddragon.leagueoflegends.com/cdn/{version}/data/{lang}/champion.json` ecc.; archivio completo `dragontail-{version}.tgz`.
+- Aggiornato a mano da Riot dopo ogni patch, quindi a volte in ritardo.
+- Costanti di gioco dal portale: `seasons.json`, `queues.json`, `maps.json`, `gameModes.json`, `gameTypes.json`.
+
+### Policy rilevanti per ClashAnalyzer
+
+- Disclaimer obbligatorio, ben visibile: "[Product] is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc".
+- Prodotto da **registrare** sul portale; per monetizzare serve stato Approved/Acknowledged e un livello gratuito (le pubblicità sono ammesse).
+- La chiave non va inclusa nel codice; una production key per prodotto.
+- Game integrity: evidenziare decisioni con più scelte va bene, **dettare** le decisioni no. Niente calcolatori MMR/ELO.
+  Non identificare o analizzare giocatori nascosti dal gioco.
+- Casi non approvati: info di sessione di gioco prima sconosciute al giocatore; app che dettano le scelte; storico delle custom
+  pubblico senza opt-in.
+- Production key: Riot vuole vedere il flusso utente (sito funzionante, prototipo, mockup o deck). Le personal key servono
+  per progetti piccoli e per il proof of concept da presentare.
+
+### Ancora da verificare
+
+- Limiti numerici della chiave (development, personal, production): si vedono nella dashboard dopo il login.
 - Che i campi di risposta di `clash-v1` (es. `position`, `role` dei membri) non siano cambiati.
