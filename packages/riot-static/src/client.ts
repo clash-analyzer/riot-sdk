@@ -11,12 +11,7 @@ import {
   versionsUrl,
   type AssetUrlOptions,
 } from './urls';
-import type {
-  DdragonChampion,
-  DdragonItem,
-  DdragonRuneStyle,
-  DdragonSummonerSpell,
-} from './types';
+import type { DdragonChampion, DdragonItem, DdragonRuneStyle, DdragonSummonerSpell } from './types';
 
 export interface StaticClientOptions extends AssetUrlOptions {
   fetch?: typeof fetch;
@@ -76,7 +71,7 @@ export class StaticClient {
     if (this.latest && this.now() - this.latest.at < this.ttl) return this.latest.version;
     try {
       const [version] = await this.versions();
-      if (!version) throw new Error("Data Dragon returned no versions");
+      if (!version) throw new Error('Data Dragon returned no versions');
       this.latest = { version, at: this.now() };
     } catch (err) {
       if (!this.latest) throw err;
@@ -97,7 +92,8 @@ export class StaticClient {
 
   /** Champions keyed by Data Dragon id. */
   async champions(version?: string): Promise<Record<string, DdragonChampion>> {
-    return (await this.table<{ data: Record<string, DdragonChampion> }>("champion.json", version)).data;
+    return (await this.table<{ data: Record<string, DdragonChampion> }>('champion.json', version))
+      .data;
   }
 
   /** Look up by numeric key (as in match data, e.g. 62 or "62") or by Data Dragon id ("MonkeyKing"). */
@@ -108,15 +104,17 @@ export class StaticClient {
   }
 
   async items(version?: string): Promise<Record<string, DdragonItem>> {
-    return (await this.table<{ data: Record<string, DdragonItem> }>("item.json", version)).data;
+    return (await this.table<{ data: Record<string, DdragonItem> }>('item.json', version)).data;
   }
 
   async summonerSpells(version?: string): Promise<Record<string, DdragonSummonerSpell>> {
-    return (await this.table<{ data: Record<string, DdragonSummonerSpell> }>("summoner.json", version)).data;
+    return (
+      await this.table<{ data: Record<string, DdragonSummonerSpell> }>('summoner.json', version)
+    ).data;
   }
 
   runes(version?: string): Promise<DdragonRuneStyle[]> {
-    return this.table<DdragonRuneStyle[]>("runesReforged.json", version);
+    return this.table<DdragonRuneStyle[]>('runesReforged.json', version);
   }
 
   /** Asset URL helpers that fill in the latest version. */

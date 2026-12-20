@@ -10,7 +10,11 @@ function setup(versions = ['14.2.1', '14.1.1']) {
     if (u.endsWith('champion.json'))
       return json({ data: { MonkeyKing: { id: 'MonkeyKing', key: '62', name: 'Wukong' } } });
     if (u.endsWith('summoner.json'))
-      return json({ data: { SummonerFlash: { id: 'SummonerFlash', key: '4', image: { full: 'SummonerFlash.png' } } } });
+      return json({
+        data: {
+          SummonerFlash: { id: 'SummonerFlash', key: '4', image: { full: 'SummonerFlash.png' } },
+        },
+      });
     return new Response('nope', { status: 404 });
   });
   let t = 0;
@@ -20,10 +24,16 @@ function setup(versions = ['14.2.1', '14.1.1']) {
 
 describe('urls', () => {
   it('builds versioned and unversioned URLs', () => {
-    expect(championSquareUrl('14.2.1', 'Ahri')).toBe('https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/Ahri.png');
-    expect(runeIconUrl('perk-images/x.png')).toBe('https://ddragon.leagueoflegends.com/cdn/img/perk-images/x.png');
+    expect(championSquareUrl('14.2.1', 'Ahri')).toBe(
+      'https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/Ahri.png',
+    );
+    expect(runeIconUrl('perk-images/x.png')).toBe(
+      'https://ddragon.leagueoflegends.com/cdn/img/perk-images/x.png',
+    );
     expect(mapImageUrl('14.2.1')).toContain('/img/map/map11.png');
-    expect(mapImageUrl('1', 11, { baseUrl: 'https://cdn.example/' })).toBe('https://cdn.example/cdn/1/img/map/map11.png');
+    expect(mapImageUrl('1', 11, { baseUrl: 'https://cdn.example/' })).toBe(
+      'https://cdn.example/cdn/1/img/map/map11.png',
+    );
   });
 });
 

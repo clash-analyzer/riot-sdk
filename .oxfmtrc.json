@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "printWidth": 100,
+  "ignorePatterns": [
+    "**/dist/**",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "CHANGELOG.md",
+    ".changeset/**"
+  ]
+}

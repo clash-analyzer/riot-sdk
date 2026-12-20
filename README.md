@@ -2,11 +2,11 @@
 
 Unofficial TypeScript SDK for the Riot Games API, used by [ClashAnalyzer](https://github.com/clash-analyzer).
 
-| Package | Contents |
-|---|---|
-| `@clashanalyzer/riot-types` | Riot API DTO types, generated from the community OpenAPI schema |
-| `@clashanalyzer/riot-static` | League of Legends static data (Data Dragon, Community Dragon) |
-| `@clashanalyzer/riot-api` | HTTP client: platform/regional routing, rate limiting, retries, optional cache |
+| Package                      | Contents                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `@clashanalyzer/riot-types`  | Riot API DTO types, generated from the community OpenAPI schema                |
+| `@clashanalyzer/riot-static` | League of Legends static data (Data Dragon, Community Dragon)                  |
+| `@clashanalyzer/riot-api`    | HTTP client: platform/regional routing, rate limiting, retries, optional cache |
 
 Status: skeleton. Types and the endpoint map are in place; the client is not yet. API notes are in [`docs/riot-api.md`](docs/riot-api.md).
 

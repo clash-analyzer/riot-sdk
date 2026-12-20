@@ -1,12 +1,12 @@
-export const DDRAGON_BASE = "https://ddragon.leagueoflegends.com";
-export const DEFAULT_LOCALE = "en_US";
+export const DDRAGON_BASE = 'https://ddragon.leagueoflegends.com';
+export const DEFAULT_LOCALE = 'en_US';
 
 export interface AssetUrlOptions {
   /** Data Dragon host. Defaults to the official CDN; set it to point at a mirror. */
   baseUrl?: string;
 }
 
-const base = (o?: AssetUrlOptions) => (o?.baseUrl ?? DDRAGON_BASE).replace(/\/+$/, "");
+const base = (o?: AssetUrlOptions) => (o?.baseUrl ?? DDRAGON_BASE).replace(/\/+$/, '');
 
 /** Versioned image: changes with each patch. */
 const versioned = (version: string, path: string, o?: AssetUrlOptions) =>
@@ -17,8 +17,12 @@ const unversioned = (path: string, o?: AssetUrlOptions) => `${base(o)}/cdn/img/$
 
 export const versionsUrl = (o?: AssetUrlOptions) => `${base(o)}/api/versions.json`;
 
-export const dataUrl = (version: string, file: string, locale = DEFAULT_LOCALE, o?: AssetUrlOptions) =>
-  `${base(o)}/cdn/${version}/data/${locale}/${file}`;
+export const dataUrl = (
+  version: string,
+  file: string,
+  locale = DEFAULT_LOCALE,
+  o?: AssetUrlOptions,
+) => `${base(o)}/cdn/${version}/data/${locale}/${file}`;
 
 /** Champion square icon. `championId` is the Data Dragon id, e.g. "MonkeyKing". */
 export const championSquareUrl = (version: string, championId: string, o?: AssetUrlOptions) =>

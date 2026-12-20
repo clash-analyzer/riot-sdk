@@ -4,18 +4,18 @@
   "private": true,
   "description": "League of Legends static data from Data Dragon and Community Dragon (unofficial).",
   "license": "MIT",
-  "type": "module",
-  "main": "./src/index.ts",
-  "scripts": {
-    "test": "vitest run",
-    "mirror": "node --experimental-strip-types scripts/mirror.ts"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/clash-analyzer/riot-sdk.git",
     "directory": "packages/riot-static"
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "mirror": "node --experimental-strip-types scripts/mirror.ts"
   }
 }

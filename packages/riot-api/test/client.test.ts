@@ -26,7 +26,9 @@ describe('routing', () => {
     const { fetch, calls } = fakeFetch(json({ puuid: 'p' }));
     const riot = createRiotClient({ apiKey: 'KEY', config: { fetch } });
     await riot.summoner.getByPuuid('p', { region: 'euw1' });
-    expect(calls[0]!.url).toBe('https://euw1.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/p');
+    expect(calls[0]!.url).toBe(
+      'https://euw1.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/p',
+    );
     expect(calls[0]!.headers['X-Riot-Token']).toBe('KEY');
   });
 
@@ -45,7 +47,9 @@ describe('routing', () => {
 
   it('uses asia for sea platforms on account-v1, which has no sea host', async () => {
     const { fetch, calls } = fakeFetch(json({}));
-    await createRiotClient({ apiKey: 'k', config: { fetch } }).account.getByPuuid('p', { region: 'oc1' });
+    await createRiotClient({ apiKey: 'k', config: { fetch } }).account.getByPuuid('p', {
+      region: 'oc1',
+    });
     expect(new URL(calls[0]!.url).host).toBe('asia.api.riotgames.com');
   });
 
@@ -76,7 +80,10 @@ describe('setRegion', () => {
     expect(euw.region).toBe('euw1');
     await euw.summoner.getByPuuid('p');
     await euw.summoner.getByPuuid('p', { region: 'na1' });
-    expect(calls.map((c) => new URL(c.url).host)).toEqual(['euw1.api.riotgames.com', 'na1.api.riotgames.com']);
+    expect(calls.map((c) => new URL(c.url).host)).toEqual([
+      'euw1.api.riotgames.com',
+      'na1.api.riotgames.com',
+    ]);
   });
 
   it('shares the rate limiter between derived clients', async () => {
@@ -96,7 +103,11 @@ describe('setRegion', () => {
 describe('rate limiting', () => {
   it('waits for the app limit learned from response headers', async () => {
     const headers = { 'x-app-rate-limit': '2:10,100:120' };
-    const { fetch, fn } = fakeFetch(json({}, { headers }), json({}, { headers }), json({}, { headers }));
+    const { fetch, fn } = fakeFetch(
+      json({}, { headers }),
+      json({}, { headers }),
+      json({}, { headers }),
+    );
     const riot = createRiotClient({ apiKey: 'k', config: { fetch, region: 'euw1' } });
     await riot.status.getPlatformData();
     await riot.status.getPlatformData();
@@ -126,8 +137,14 @@ describe('rate limiting', () => {
 
 describe('retries and errors', () => {
   it('retries a 429 after Retry-After', async () => {
-    const { fetch, fn } = fakeFetch(new Response('{}', { status: 429, headers: { 'retry-after': '3' } }), json({ ok: 1 }));
-    const result = createRiotClient({ apiKey: 'k', config: { fetch, region: 'euw1' } }).status.getPlatformData();
+    const { fetch, fn } = fakeFetch(
+      new Response('{}', { status: 429, headers: { 'retry-after': '3' } }),
+      json({ ok: 1 }),
+    );
+    const result = createRiotClient({
+      apiKey: 'k',
+      config: { fetch, region: 'euw1' },
+    }).status.getPlatformData();
     await vi.advanceTimersByTimeAsync(2_900);
     expect(fn).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(200);
@@ -136,8 +153,15 @@ describe('retries and errors', () => {
   });
 
   it('retries 5xx and network errors with backoff, then succeeds', async () => {
-    const { fetch, fn } = fakeFetch(new Response('', { status: 503 }), new TypeError('fetch failed'), json({ ok: 1 }));
-    const result = createRiotClient({ apiKey: 'k', config: { fetch, region: 'euw1' } }).status.getPlatformData();
+    const { fetch, fn } = fakeFetch(
+      new Response('', { status: 503 }),
+      new TypeError('fetch failed'),
+      json({ ok: 1 }),
+    );
+    const result = createRiotClient({
+      apiKey: 'k',
+      config: { fetch, region: 'euw1' },
+    }).status.getPlatformData();
     await vi.advanceTimersByTimeAsync(5_000);
     await expect(result).resolves.toEqual({ ok: 1 });
     expect(fn).toHaveBeenCalledTimes(3);
@@ -147,7 +171,10 @@ describe('retries and errors', () => {
     const { fetch, fn } = fakeFetch(
       ...Array.from({ length: 3 }, () => new Response('{}', { status: 500 })),
     );
-    const result = createRiotClient({ apiKey: 'k', config: { fetch, region: 'euw1', maxRetries: 2 } }).status.getPlatformData();
+    const result = createRiotClient({
+      apiKey: 'k',
+      config: { fetch, region: 'euw1', maxRetries: 2 },
+    }).status.getPlatformData();
     const assertion = expect(result).rejects.toMatchObject({ name: 'RiotApiError', status: 500 });
     await vi.advanceTimersByTimeAsync(5_000);
     await assertion;
@@ -155,7 +182,9 @@ describe('retries and errors', () => {
   });
 
   it('does not retry a 404 and exposes notFound', async () => {
-    const { fetch, fn } = fakeFetch(json({ status: { message: 'Data not found', status_code: 404 } }, { status: 404 }));
+    const { fetch, fn } = fakeFetch(
+      json({ status: { message: 'Data not found', status_code: 404 } }, { status: 404 }),
+    );
     const error = await createRiotClient({ apiKey: 'k', config: { fetch, region: 'europe' } })
       .account.getByRiotId('x', 'y')
       .catch((e: unknown) => e);

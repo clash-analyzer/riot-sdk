@@ -1,6 +1,20 @@
 /** Platform (game server) hosts. */
 export const PLATFORMS = [
-  'br1', 'eun1', 'euw1', 'jp1', 'kr', 'la1', 'la2', 'me1', 'na1', 'oc1', 'ru', 'sg2', 'tr1', 'tw2', 'vn2',
+  'br1',
+  'eun1',
+  'euw1',
+  'jp1',
+  'kr',
+  'la1',
+  'la2',
+  'me1',
+  'na1',
+  'oc1',
+  'ru',
+  'sg2',
+  'tr1',
+  'tw2',
+  'vn2',
 ] as const;
 
 /** Regional routing hosts. */
@@ -52,7 +66,11 @@ export function resolveHost(
   if (routing === 'platform') {
     return isPlatform(region) && hosts.includes(region) ? region : undefined;
   }
-  const regional = isRegionalHost(region) ? region : isPlatform(region) ? PLATFORM_TO_REGIONAL[region] : undefined;
+  const regional = isRegionalHost(region)
+    ? region
+    : isPlatform(region)
+      ? PLATFORM_TO_REGIONAL[region]
+      : undefined;
   if (!regional) return undefined;
   if (hosts.includes(regional)) return regional;
   if (regional === 'sea' && hosts.includes('asia')) return 'asia';

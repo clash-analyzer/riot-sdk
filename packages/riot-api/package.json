@@ -4,18 +4,18 @@
   "private": true,
   "description": "Unofficial Riot Games API client with per-region and per-method rate limiting.",
   "license": "MIT",
-  "type": "module",
-  "main": "./src/index.ts",
-  "scripts": {
-    "test": "vitest run"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/clash-analyzer/riot-sdk.git",
     "directory": "packages/riot-api"
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run"
   },
   "dependencies": {
     "@clashanalyzer/riot-types": "workspace:*"

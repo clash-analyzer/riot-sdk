@@ -239,7 +239,7 @@ export interface ParticipantDto {
 
 /** Challenges DTO */
 export interface ChallengesDto {
-  "12AssistStreakCount"?: number;
+  '12AssistStreakCount'?: number;
   baronBuffGoldAdvantageOverThreshold?: number;
   controlWardTimeCoverageInRiverOrEnemyHalf?: number;
   earliestBaron?: number;
@@ -540,7 +540,7 @@ export interface EventsTimeLineDto {
 
 export interface ParticipantFramesDto {
   /** Key value mapping for each participant */
-  "1-9": ParticipantFrameDto;
+  '1-9': ParticipantFrameDto;
 }
 
 export interface ParticipantFrameDto {

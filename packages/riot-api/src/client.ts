@@ -78,7 +78,9 @@ async function request<T>(
     );
   }
 
-  const path = spec.path.replace(/\{(\w+)\}/g, (_, name: string) => encodeURIComponent(String(pathParams[name])));
+  const path = spec.path.replace(/\{(\w+)\}/g, (_, name: string) =>
+    encodeURIComponent(String(pathParams[name])),
+  );
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) search.set(key, String(value));
@@ -142,8 +144,12 @@ export function createRiotClient(options: RiotClientOptions) {
 }
 
 function bind(core: Core, region: Region | undefined) {
-  const get = <T>(id: EndpointId, opts: CallOptions | undefined, params: Record<string, string | number>, query?: Query) =>
-    request<T>(core, id, region, opts, params, query);
+  const get = <T>(
+    id: EndpointId,
+    opts: CallOptions | undefined,
+    params: Record<string, string | number>,
+    query?: Query,
+  ) => request<T>(core, id, region, opts, params, query);
 
   return {
     /** The region this client is bound to, if any. */
@@ -175,7 +181,8 @@ function bind(core: Core, region: Region | undefined) {
         get<ClashV1.PlayerDto[]>('clash-v1.getPlayersByPUUID', opts, { puuid }),
       getTeam: (teamId: string, opts?: CallOptions) =>
         get<ClashV1.TeamDto>('clash-v1.getTeamById', opts, { teamId }),
-      getTournaments: (opts?: CallOptions) => get<ClashV1.TournamentDto[]>('clash-v1.getTournaments', opts, {}),
+      getTournaments: (opts?: CallOptions) =>
+        get<ClashV1.TournamentDto[]>('clash-v1.getTournaments', opts, {}),
       getTournamentByTeam: (teamId: string, opts?: CallOptions) =>
         get<ClashV1.TournamentDto>('clash-v1.getTournamentByTeam', opts, { teamId }),
       getTournament: (tournamentId: number, opts?: CallOptions) =>
@@ -184,14 +191,20 @@ function bind(core: Core, region: Region | undefined) {
 
     league: {
       getEntriesByPuuid: (puuid: string, opts?: CallOptions) =>
-        get<LeagueV4.LeagueEntryDTO[]>('league-v4.getLeagueEntriesByPUUID', opts, { encryptedPUUID: puuid }),
+        get<LeagueV4.LeagueEntryDTO[]>('league-v4.getLeagueEntriesByPUUID', opts, {
+          encryptedPUUID: puuid,
+        }),
     },
 
     championMastery: {
       getAllByPuuid: (puuid: string, opts?: CallOptions) =>
-        get<ChampionMasteryV4.ChampionMasteryDto[]>('champion-mastery-v4.getAllChampionMasteriesByPUUID', opts, {
-          encryptedPUUID: puuid,
-        }),
+        get<ChampionMasteryV4.ChampionMasteryDto[]>(
+          'champion-mastery-v4.getAllChampionMasteriesByPUUID',
+          opts,
+          {
+            encryptedPUUID: puuid,
+          },
+        ),
       getTopByPuuid: (puuid: string, query?: { count?: number }, opts?: CallOptions) =>
         get<ChampionMasteryV4.ChampionMasteryDto[]>(
           'champion-mastery-v4.getTopChampionMasteriesByPUUID',
@@ -204,7 +217,8 @@ function bind(core: Core, region: Region | undefined) {
     match: {
       getIdsByPuuid: (puuid: string, query?: MatchIdsQuery, opts?: CallOptions) =>
         get<string[]>('match-v5.getMatchIdsByPUUID', opts, { puuid }, query as Query | undefined),
-      get: (matchId: string, opts?: CallOptions) => get<MatchV5.MatchDto>('match-v5.getMatch', opts, { matchId }),
+      get: (matchId: string, opts?: CallOptions) =>
+        get<MatchV5.MatchDto>('match-v5.getMatch', opts, { matchId }),
       getTimeline: (matchId: string, opts?: CallOptions) =>
         get<MatchV5.TimelineDto>('match-v5.getTimeline', opts, { matchId }),
     },
