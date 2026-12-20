@@ -1,2 +1,5 @@
-// HTTP client: platform/regional routing, rate limits from Riot headers, retries on 429, optional cache.
-export {};
+export { createRiotClient } from './client';
+export type { RiotClient, RiotClientOptions, CallOptions, MatchIdsQuery } from './client';
+export { RiotApiError } from './errors';
+export { PLATFORMS, REGIONAL_HOSTS } from './regions';
+export type { Platform, RegionalHost, Region } from './regions';
