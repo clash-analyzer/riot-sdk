@@ -87,6 +87,9 @@ export class RateLimiter {
 
   /** Holds back every request to `host` for `seconds`, e.g. after a 429 (`Retry-After`). */
   block(host: string, seconds: number): void {
-    this.blockedUntil.set(host, Math.max(this.blockedUntil.get(host) ?? 0, Date.now() + seconds * 1000));
+    this.blockedUntil.set(
+      host,
+      Math.max(this.blockedUntil.get(host) ?? 0, Date.now() + seconds * 1000),
+    );
   }
 }

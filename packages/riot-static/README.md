@@ -9,10 +9,10 @@ import { StaticClient, championSquareUrl } from '@clashanalyzer/riot-static';
 
 const ddragon = new StaticClient({ locale: 'en_US' });
 const version = await ddragon.latestVersion();
-const wukong = await ddragon.champion(62);          // by numeric key or Data Dragon id
+const wukong = await ddragon.champion(62); // by numeric key or Data Dragon id
 const icon = await ddragon.championSquare(wukong!.id);
 const flash = await ddragon.summonerSpellIcon(4);
-const map = await ddragon.mapImage();               // Summoner's Rift minimap (map 11)
+const map = await ddragon.mapImage(); // Summoner's Rift minimap (map 11)
 ```
 
 Pure URL builders (`championSquareUrl`, `championSplashUrl`, `championLoadingUrl`, `itemIconUrl`, `summonerSpellIconUrl`, `runeIconUrl`, `mapImageUrl`, `profileIconUrl`) are exported too and accept a `baseUrl` to point at a mirror.

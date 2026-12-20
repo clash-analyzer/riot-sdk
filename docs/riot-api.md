@@ -15,32 +15,32 @@ hosts are valid (`x-platforms-available`). The client can use them to pick the h
 
 ## Endpoints used by ClashAnalyzer
 
-| API | Endpoint | Routing | Purpose |
-|---|---|---|---|
-| account-v1 | `GET /riot/account/v1/accounts/by-riot-id/{gameName}/{tagLine}` | regional (americas, asia, europe) | Riot ID → PUUID |
-| account-v1 | `GET /riot/account/v1/accounts/by-puuid/{puuid}` | regional | PUUID → Riot ID |
-| summoner-v4 | `GET /lol/summoner/v4/summoners/by-puuid/{encryptedPUUID}` | platform | level, profile icon |
-| clash-v1 | `GET /lol/clash/v1/players/by-puuid/{puuid}` | platform | a player's Clash team |
-| clash-v1 | `GET /lol/clash/v1/teams/{teamId}` | platform | team members and positions |
-| clash-v1 | `GET /lol/clash/v1/tournaments` | platform | upcoming tournaments |
-| clash-v1 | `GET /lol/clash/v1/tournaments/by-team/{teamId}` | platform | a team's tournament |
-| league-v4 | `GET /lol/league/v4/entries/by-puuid/{encryptedPUUID}` | platform | rank |
-| champion-mastery-v4 | `GET /lol/champion-mastery/v4/champion-masteries/by-puuid/{encryptedPUUID}/top` | platform | top champions |
-| match-v5 | `GET /lol/match/v5/matches/by-puuid/{puuid}/ids` | regional (americas, asia, europe, sea) | match list; filters `queue`, `type`, `startTime`, `endTime`, `start`, `count` |
-| match-v5 | `GET /lol/match/v5/matches/{matchId}` | regional | match details |
-| match-v5 | `GET /lol/match/v5/matches/{matchId}/timeline` | regional | timeline (early-game analysis) |
-| lol-status-v4 | `GET /lol/status/v4/platform-data` | platform | server status |
+| API                 | Endpoint                                                                        | Routing                                | Purpose                                                                       |
+| ------------------- | ------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------- |
+| account-v1          | `GET /riot/account/v1/accounts/by-riot-id/{gameName}/{tagLine}`                 | regional (americas, asia, europe)      | Riot ID → PUUID                                                               |
+| account-v1          | `GET /riot/account/v1/accounts/by-puuid/{puuid}`                                | regional                               | PUUID → Riot ID                                                               |
+| summoner-v4         | `GET /lol/summoner/v4/summoners/by-puuid/{encryptedPUUID}`                      | platform                               | level, profile icon                                                           |
+| clash-v1            | `GET /lol/clash/v1/players/by-puuid/{puuid}`                                    | platform                               | a player's Clash team                                                         |
+| clash-v1            | `GET /lol/clash/v1/teams/{teamId}`                                              | platform                               | team members and positions                                                    |
+| clash-v1            | `GET /lol/clash/v1/tournaments`                                                 | platform                               | upcoming tournaments                                                          |
+| clash-v1            | `GET /lol/clash/v1/tournaments/by-team/{teamId}`                                | platform                               | a team's tournament                                                           |
+| league-v4           | `GET /lol/league/v4/entries/by-puuid/{encryptedPUUID}`                          | platform                               | rank                                                                          |
+| champion-mastery-v4 | `GET /lol/champion-mastery/v4/champion-masteries/by-puuid/{encryptedPUUID}/top` | platform                               | top champions                                                                 |
+| match-v5            | `GET /lol/match/v5/matches/by-puuid/{puuid}/ids`                                | regional (americas, asia, europe, sea) | match list; filters `queue`, `type`, `startTime`, `endTime`, `start`, `count` |
+| match-v5            | `GET /lol/match/v5/matches/{matchId}`                                           | regional                               | match details                                                                 |
+| match-v5            | `GET /lol/match/v5/matches/{matchId}/timeline`                                  | regional                               | timeline (early-game analysis)                                                |
+| lol-status-v4       | `GET /lol/status/v4/platform-data`                                              | platform                               | server status                                                                 |
 
 ## Removed or replaced endpoints
 
-| Old | Now |
-|---|---|
-| `summoner/v4/summoners/by-name/{name}` | removed: use `account-v1` by-riot-id |
-| `summoner/v4/summoners/{encryptedSummonerId}` | `by-puuid` only |
-| `league/v4/entries/by-summoner/{id}` | `league/v4/entries/by-puuid/{puuid}` |
-| `champion-mastery/v4/.../by-summoner/{id}` | `.../by-puuid/{puuid}` |
-| `clash/v1/players/by-summoner/{id}` | `clash/v1/players/by-puuid/{puuid}` |
-| hand-written platform → regional map | derive it from the schema's `x-platforms-available` |
+| Old                                           | Now                                                 |
+| --------------------------------------------- | --------------------------------------------------- |
+| `summoner/v4/summoners/by-name/{name}`        | removed: use `account-v1` by-riot-id                |
+| `summoner/v4/summoners/{encryptedSummonerId}` | `by-puuid` only                                     |
+| `league/v4/entries/by-summoner/{id}`          | `league/v4/entries/by-puuid/{puuid}`                |
+| `champion-mastery/v4/.../by-summoner/{id}`    | `.../by-puuid/{puuid}`                              |
+| `clash/v1/players/by-summoner/{id}`           | `clash/v1/players/by-puuid/{puuid}`                 |
+| hand-written platform → regional map          | derive it from the schema's `x-platforms-available` |
 
 ## From the Developer Portal (docs/lol page, read on 2026-11-29)
 

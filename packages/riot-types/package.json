@@ -4,15 +4,15 @@
   "private": true,
   "description": "TypeScript types for the Riot Games API (unofficial).",
   "license": "MIT",
-  "type": "module",
-  "main": "./src/index.ts",
-  "scripts": {},
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/clash-analyzer/riot-sdk.git",
     "directory": "packages/riot-types"
-  }
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {}
 }

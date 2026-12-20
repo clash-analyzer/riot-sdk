@@ -24,9 +24,11 @@ async function save(url: string, rel: string) {
 
 async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
   const queue = [...items];
-  await Promise.all(Array.from({ length: n }, async () => {
-    for (let x = queue.shift(); x !== undefined; x = queue.shift()) await fn(x);
-  }));
+  await Promise.all(
+    Array.from({ length: n }, async () => {
+      for (let x = queue.shift(); x !== undefined; x = queue.shift()) await fn(x);
+    }),
+  );
 }
 
 const champions = Object.values(await client.champions(version));
@@ -34,4 +36,6 @@ const items = Object.keys(await client.items(version));
 await pool(champions, 8, (c) => save(championSquareUrl(version, c.id), `img/champion/${c.id}.png`));
 await pool(items, 8, (id) => save(itemIconUrl(version, id), `img/item/${id}.png`));
 await save(mapImageUrl(version, 11), 'img/map/map11.png');
-console.log(`Mirrored ${champions.length} champions and ${items.length} items for ${version} into ${join(outDir, version)}`);
+console.log(
+  `Mirrored ${champions.length} champions and ${items.length} items for ${version} into ${join(outDir, version)}`,
+);

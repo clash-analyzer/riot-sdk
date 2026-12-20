@@ -5,5 +5,7 @@ packages:
 catalog:
   "@changesets/changelog-github": ^2.0.1
   "@changesets/cli": ^3.2.0
+  oxfmt: ^0.83.0
+  oxlint: ^1.95.0
   typescript: ^5.9.3
   vitest: ^3.2.4
