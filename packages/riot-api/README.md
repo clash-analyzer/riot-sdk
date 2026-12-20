@@ -2,4 +2,25 @@
 
 Unofficial client for the Riot Games API. Not endorsed by Riot Games.
 
-Goals: Riot ID and PUUID as keys, automatic platform/regional routing, rate limits read from Riot's response headers, retries on 429, `fetch` only, optional cache. Depends on `@clashanalyzer/riot-types`.
+`fetch` only, typed with `@clashanalyzer/riot-types`, Riot ID and PUUID as keys.
+
+```ts
+import { createRiotClient } from '@clashanalyzer/riot-api';
+
+const riot = createRiotClient({ apiKey: process.env.RIOT_API_KEY! });
+
+// region per call...
+const account = await riot.account.getByRiotId('Faker', 'T1', { region: 'europe' });
+// ...or bound to a client (returns a new client; the original is not modified)
+const euw = riot.setRegion('euw1');
+const summoner = await euw.summoner.getByPuuid(account.puuid);
+const ids = await euw.match.getIdsByPuuid(account.puuid, { queue: 700, count: 20 });
+```
+
+- **Options**: `apiKey` (required), `fetch`, `region`, `maxRetries` (default 3).
+- **Routing**: pass a platform (`euw1`) or a regional host (`europe`); the client picks the right host for each endpoint. Platform endpoints need a platform.
+- **Rate limits**: read from `X-App-Rate-Limit` / `X-Method-Rate-Limit`, one queue per host and per method. Clients derived with `setRegion` share the limiter, so create one client per API key.
+- **Retries**: 429 (waits `Retry-After`), 5xx and network errors, up to `maxRetries`.
+- **Errors**: `RiotApiError` with `status`, `notFound`, `rateLimited`, `retryAfter`, `details`.
+
+Not yet: cache and logger (tracked in the repository issues).
