@@ -12,15 +12,20 @@ import { RiotApiError } from './errors';
 import { RateLimiter } from './rate-limit';
 import { resolveHost, type Region } from './regions';
 
-export interface RiotClientOptions {
-  /** Riot API key, sent as `X-Riot-Token`. */
-  apiKey: string;
+export interface RiotClientConfig {
   /** `fetch` implementation. Defaults to the global `fetch`. */
   fetch?: typeof fetch;
   /** Default region (a platform such as `euw1`, or a regional host such as `europe`). */
   region?: Region;
   /** Retries after a 429, a 5xx or a network error. Default 3. */
   maxRetries?: number;
+}
+
+export interface RiotClientOptions {
+  /** Riot API key, sent as `X-Riot-Token`. */
+  apiKey: string;
+  /** Optional settings. */
+  config?: RiotClientConfig;
 }
 
 export interface CallOptions {
@@ -129,11 +134,11 @@ export function createRiotClient(options: RiotClientOptions) {
   if (!options.apiKey) throw new Error('createRiotClient: apiKey is required');
   const core: Core = {
     apiKey: options.apiKey,
-    fetch: options.fetch ?? ((input, init) => globalThis.fetch(input, init)),
-    maxRetries: options.maxRetries ?? 3,
+    fetch: options.config?.fetch ?? ((input, init) => globalThis.fetch(input, init)),
+    maxRetries: options.config?.maxRetries ?? 3,
     limiter: new RateLimiter(),
   };
-  return bind(core, options.region);
+  return bind(core, options.config?.region);
 }
 
 function bind(core: Core, region: Region | undefined) {
