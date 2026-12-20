@@ -9,5 +9,10 @@
   "scripts": {},
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clash-analyzer/riot-sdk.git",
+    "directory": "packages/riot-types"
   }
 }
