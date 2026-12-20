@@ -1,0 +1,22 @@
+name: Branch di destinazione
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  solo-da-develop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Le PR verso main devono partire da develop
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "::error::I contributi vanno aperti verso develop. Verso main si accettano solo PR da develop di questo repo."
+            exit 1
+          fi
