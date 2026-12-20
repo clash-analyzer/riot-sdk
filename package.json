@@ -1,0 +1,7 @@
+{
+  "name": "riot-sdk",
+  "private": true,
+  "description": "SDK non ufficiale per le API Riot Games: @clashanalyzer/riot-types, riot-static, riot-api",
+  "license": "MIT",
+  "scripts": {}
+}
