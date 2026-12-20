@@ -1,10 +1,10 @@
-# Regole dei branch
+# Branch rules
 
-JSON da importare in **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
+JSON files to import under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
 
-- `main.json`: niente cancellazione, push diretti o force-push; solo via PR, con thread risolti e check `solo-da-develop`
-  verde. I ruoli admin possono fare bypass solo tramite PR (per le release).
-- `develop.json`: niente cancellazione né force-push; solo via PR con thread risolti.
+- `main.json`: no deletion, direct pushes or force-pushes; changes only through pull requests with resolved
+  conversations and a passing `source-is-develop` check. Admins can bypass only through pull requests (for releases).
+- `develop.json`: no deletion or force-pushes; changes only through pull requests with resolved conversations.
 
-Il check `solo-da-develop` viene da `.github/workflows/pr-target.yml` e fallisce per ogni PR verso `main` che non parte da `develop`.
-Impostare anche `develop` come branch di default in Settings → General.
+The `source-is-develop` check comes from `.github/workflows/pr-target.yml` and fails for any pull request to `main` that
+does not come from `develop`. Also set `develop` as the default branch under Settings → General.

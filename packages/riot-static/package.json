@@ -2,7 +2,7 @@
   "name": "@clashanalyzer/riot-static",
   "version": "0.0.0",
   "private": false,
-  "description": "Dati statici di League of Legends da Data Dragon e Community Dragon (non ufficiale).",
+  "description": "League of Legends static data from Data Dragon and Community Dragon (unofficial).",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
