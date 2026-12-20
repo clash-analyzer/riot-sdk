@@ -6,7 +6,10 @@
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
-  "scripts": {},
+  "scripts": {
+    "test": "vitest run",
+    "mirror": "node --experimental-strip-types scripts/mirror.ts"
+  },
   "publishConfig": {
     "access": "public"
   },
