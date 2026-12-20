@@ -1,7 +1,7 @@
 {
   "name": "@clashanalyzer/riot-types",
   "version": "0.0.0",
-  "private": false,
+  "private": true,
   "description": "TypeScript types for the Riot Games API (unofficial).",
   "license": "MIT",
   "type": "module",

@@ -1,7 +1,7 @@
 {
   "name": "@clashanalyzer/riot-api",
   "version": "0.0.0",
-  "private": false,
+  "private": true,
   "description": "Unofficial Riot Games API client with per-region and per-method rate limiting.",
   "license": "MIT",
   "type": "module",

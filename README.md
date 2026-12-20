@@ -19,7 +19,7 @@ python3 packages/riot-types/scripts/generate.py openapi.json
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests go to `develop`.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests go to `develop`; releases are described in [RELEASING.md](RELEASING.md).
 
 ## License
 
