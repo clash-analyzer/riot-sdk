@@ -11,7 +11,7 @@ from pathlib import Path
 APIS = ["account-v1", "summoner-v4", "clash-v1", "league-v4", "champion-mastery-v4", "match-v5", "lol-status-v4", "spectator-v5"]
 # Campi presenti nello schema ma non piu' documentati sul portale (verificato il 2026-11-29).
 DROP = {"summoner-v4.SummonerDTO": {"id"}}
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[3]  # radice del repo riot-sdk
 HEADER = "// File generato da packages/riot-types/scripts/generate.py. Non modificare a mano.\n"
 
 def pascal(api): return "".join(p.capitalize() for p in re.split(r"[-]", api))
