@@ -2,7 +2,7 @@
   "name": "@clashanalyzer/riot-types",
   "version": "0.0.0",
   "private": false,
-  "description": "Tipi TypeScript per le API Riot Games (non ufficiale).",
+  "description": "TypeScript types for the Riot Games API (unofficial).",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",

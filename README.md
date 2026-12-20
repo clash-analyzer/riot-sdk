@@ -1,23 +1,27 @@
 # riot-sdk
 
-SDK TypeScript non ufficiale per le API di Riot Games, usato da [ClashAnalyzer](https://github.com/clash-analyzer).
+Unofficial TypeScript SDK for the Riot Games API, used by [ClashAnalyzer](https://github.com/clash-analyzer).
 
-| Pacchetto | Contenuto |
+| Package | Contents |
 |---|---|
-| `@clashanalyzer/riot-types` | Tipi dei DTO delle API Riot, generati dallo schema OpenAPI della community |
-| `@clashanalyzer/riot-static` | Dati statici di League of Legends (Data Dragon, Community Dragon) |
-| `@clashanalyzer/riot-api` | Client HTTP: routing platform/regional, rate limit, retry, cache opzionale |
+| `@clashanalyzer/riot-types` | Riot API DTO types, generated from the community OpenAPI schema |
+| `@clashanalyzer/riot-static` | League of Legends static data (Data Dragon, Community Dragon) |
+| `@clashanalyzer/riot-api` | HTTP client: platform/regional routing, rate limiting, retries, optional cache |
 
-Stato: scheletro. I tipi e la mappa degli endpoint ci sono, il client no. Note sulle API in [`docs/riot-api.md`](docs/riot-api.md).
+Status: skeleton. Types and the endpoint map are in place; the client is not yet. API notes are in [`docs/riot-api.md`](docs/riot-api.md).
 
-## Rigenerare i tipi
+## Regenerating the types
 
 ```sh
 curl -sLo openapi.json https://raw.githubusercontent.com/MingweiSamuel/riotapi-schema/gh-pages/openapi-3.0.0.json
 python3 packages/riot-types/scripts/generate.py openapi.json
 ```
 
-## Licenza
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests go to `develop`.
+
+## License
 
 MIT.
 

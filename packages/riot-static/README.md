@@ -1,3 +1,3 @@
 # @clashanalyzer/riot-static
 
-Dati statici di League of Legends (versioni, campioni, oggetti, rune, code) da Data Dragon e Community Dragon. Non ufficiale, not endorsed by Riot Games.
+League of Legends static data (versions, champions, items, runes, queues) from Data Dragon and Community Dragon. Unofficial, not endorsed by Riot Games.

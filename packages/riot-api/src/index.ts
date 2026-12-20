@@ -1,2 +1,2 @@
-// Client HTTP: routing platform/regional, rate limit dagli header Riot, retry su 429, cache opzionale.
+// HTTP client: platform/regional routing, rate limits from Riot headers, retries on 429, optional cache.
 export {};

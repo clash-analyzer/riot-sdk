@@ -1,5 +1,5 @@
 # @clashanalyzer/riot-types
 
-Tipi TypeScript per le API Riot Games. Non ufficiale, not endorsed by Riot Games.
+TypeScript types for the Riot Games API. Unofficial, not endorsed by Riot Games.
 
-Fonte prevista: lo schema OpenAPI della community (https://github.com/MingweiSamuel/riotapi-schema), da cui generare i tipi.
+Generated from the community OpenAPI schema (https://github.com/MingweiSamuel/riotapi-schema) by `scripts/generate.py`.
