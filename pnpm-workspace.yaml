@@ -7,5 +7,5 @@ catalog:
   "@changesets/cli": ^3.2.0
   oxfmt: ^0.83.0
   oxlint: ^1.95.0
-  typescript: ^5.9.3
+  typescript: ^7.1.2
   vitest: ^3.2.4
